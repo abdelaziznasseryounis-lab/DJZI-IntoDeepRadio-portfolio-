@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJ.ZI (Abdelaziz Nasser) | IntoDeepRadio Records — Official Electronic Music Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            syne: ['Syne', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07070b',
+            midnight: '#0e0f17',
+            cardSurface: '#131521',
+            cyanNeon: '#00e5ff',
+            violetNeon: '#7c4dff',
+            amberWarm: '#ffb300',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #07070b;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .glass-surface {
+      background: rgba(19, 21, 33, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .glass-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-hover:hover {
+      border-color: rgba(0, 229, 255, 0.4);
+      box-shadow: 0 12px 32px -12px rgba(0, 229, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    .violet-hover:hover {
+      border-color: rgba(124, 77, 255, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(124, 77, 255, 0.25);
+      transform: translateY(-2px);
+    }
+    .amber-hover:hover {
+      border-color: rgba(255, 179, 0, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(255, 179, 0, 0.2);
+      transform: translateY(-2px);
+    }
+    .grid-backdrop {
+      background-size: 56px 56px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07070b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2235;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanNeon selection:text-obsidian">
+
+  <!-- Deep Atmospheric Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-44 -left-44 w-[520px] h-[520px] bg-violetNeon/15 rounded-full blur-[150px]"></div>
+    <div class="absolute top-1/4 -right-44 w-[560px] h-[560px] bg-cyanNeon/12 rounded-full blur-[160px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[480px] h-[480px] bg-amberWarm/10 rounded-full blur-[150px]"></div>
+  </div>
+
+  <!-- Sticky Header with Live Visualizer Pulse -->
+  <header class="sticky top-0 z-50 glass-surface border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Artist / Label Emblem -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-violetNeon to-amberWarm p-[1.5px]">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+            <canvas id="header-eq-canvas" width="24" height="18" class="block"></canvas>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-syne font-extrabold text-white tracking-tight text-base sm:text-lg leading-none">DJ.ZI</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30">DJZI</span>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400 tracking-widest uppercase block mt-0.5">IntoDeepRadio Records</span>
+        </div>
+      </a>
+
+      <!-- Primary Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-wider text-slate-300">
+        <a href="#story" class="hover:text-cyanNeon transition">Story &amp; Genesis</a>
+        <a href="#label" class="hover:text-violetNeon transition">IntoDeepRadio Label &amp; A&amp;R</a>
+        <a href="#mixes" class="hover:text-amberWarm transition">Set Mixes &amp; Rankings</a>
+        <a href="#discography" class="hover:text-cyanNeon transition">Discography (91+)</a>
+        <a href="#ecosystem" class="hover:text-white transition">Official Ecosystem</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openDemoModal()" class="px-3.5 py-2 rounded-xl bg-violetNeon/20 hover:bg-violetNeon/30 border border-violetNeon/50 text-violet-200 font-mono text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-paper-plane text-violetNeon"></i>
+          <span class="hidden sm:inline">Submit Demo</span>
+          <span class="sm:hidden">Demo</span>
+        </button>
+        <a href="https://ffm.bio/djzi" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl bg-cyanNeon text-obsidian font-mono text-xs font-bold hover:brightness-110 transition flex items-center gap-1.5 shadow-lg shadow-cyanNeon/20">
+          <i class="fa-solid fa-wave-square"></i>
+          <span>ffm.bio/djzi</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 1. HERO SECTION WITH INTERACTIVE FREQUENCY SPECTRUM CANVAS -->
+    <section class="relative grid-backdrop pt-12 pb-20 sm:pt-20 sm:pb-24 border-b border-white/5 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Left Narrative -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-surface text-xs font-mono text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-cyanNeon animate-ping"></span>
+              <span class="text-white font-semibold">ABDELAZIZ NASSER</span>
+              <span class="text-slate-600">|</span>
+              <span class="text-cyanNeon">BORN AUGUST 6, 1991 • CAIRO, EGYPT</span>
+            </div>
+
+            <h1 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+              Underground Emotion.
+              <span class="block mt-1.5 bg-gradient-to-r from-cyanNeon via-violetNeon to-amberWarm bg-clip-text text-transparent">
+                Cinematic Electronic Sound.
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              Egyptian electronic music producer, DJ, and Founder &amp; Executive Director of <strong class="text-white">IntoDeepRadio Records</strong>. Known globally as <strong class="text-cyanNeon font-mono">DJ.ZI (DJZI)</strong>, blending North African mystic percussion with hypnotic Melodic Techno, Deep Progressive House, and Cinematic Electronica—distributed worldwide in partnership with <strong class="text-amberWarm">Gaan Baksho Music (GBM)</strong>.
+            </p>
+
+            <!-- Primary CTA Row -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#discography"
+                 class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-sky-400 text-obsidian font-display font-bold text-sm shadow-lg shadow-cyanNeon/25 hover:brightness-110 transition">
+                <i class="fa-solid fa-compact-disc"></i>
+                Explore Discography (91+ Releases)
+              </a>
+              <a href="https://open.spotify.com/artist/2CdlguIvW5MQhynoM2wG35" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl glass-surface border border-emerald-500/40 text-white font-semibold text-sm hover:bg-emerald-500/10 transition">
+                <i class="fa-brands fa-spotify text-emerald-400 text-base"></i>
+                Spotify Official
+              </a>
+              <button onclick="copyPressBio()" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl glass-surface border border-white/15 text-slate-300 hover:text-white font-mono text-xs transition">
+                <i class="fa-regular fa-copy text-cyanNeon"></i>
+                Copy Artist Bio
+              </button>
+            </div>
+
+            <!-- Live Metrics Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4">
+              <div class="glass-surface rounded-2xl p-4 border-l-2 border-cyanNeon">
+                <div class="font-syne text-2xl sm:text-3xl font-extrabold text-white" id="stat-releases">91+</div>
+                <div class="font-mono text-[11px] text-cyanNeon uppercase mt-0.5">Released Tracks &amp; Album</div>
+              </div>
+              <div class="glass-surface rounded-2xl p-4 border-l-2 border-violetNeon">
+                <div class="font-syne text-2xl sm:text-3xl font-extrabold text-white">11+</div>
+                <div class="font-mono text-[11px] text-violet-300 uppercase mt-0.5">Mixcloud Episodes &amp; Sets</div>
+              </div>
+              <div class="glass-surface rounded-2xl p-4 border-l-2 border-amberWarm">
+                <div class="font-syne text-2xl sm:text-3xl font-extrabold text-white">#44</div>
+                <div class="font-mono text-[11px] text-amberWarm uppercase mt-0.5">Top-50 Mixcloud Peak</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Audio Visualizer Deck -->
+          <div class="lg:col-span-5">
+            <div class="glass-surface rounded-3xl p-6 border border-white/10 shadow-2xl relative overflow-hidden">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyanNeon"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-violetNeon"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amberWarm"></span>
+                  <span class="font-mono text-xs text-slate-400 ml-1">INTODEEPRADIO // SONIC ENGINE</span>
+                </div>
+                <button onclick="toggleVisualizerMode()" id="vis-mode-btn" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30 hover:bg-cyanNeon/25 transition">
+                  Mode: Melodic Pulse
+                </button>
+              </div>
+
+              <!-- Interactive Canvas Visualizer -->
+              <div class="relative rounded-2xl bg-obsidian border border-white/10 overflow-hidden mb-5">
+                <canvas id="hero-spectrum-canvas" class="w-full h-44 block cursor-pointer" title="Click to shift frequency harmonic"></canvas>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px] text-slate-400">
+                  <span>124 BPM // F MINOR</span>
+                  <span class="text-cyanNeon">CLICK WAVEFORM TO MODULATE</span>
+                </div>
+              </div>
+
+              <!-- Artist Identity Reference Matrix -->
+              <dl class="space-y-2.5 text-xs font-mono">
+                <div class="flex justify-between py-1.5 border-b border-white/5">
+                  <dt class="text-slate-400">ARTIST / FOUNDER</dt>
+                  <dd class="text-white font-semibold">Abdelaziz Nasser (DJ.ZI)</dd>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/5">
+                  <dt class="text-slate-400">DATE OF BIRTH</dt>
+                  <dd class="text-amberWarm font-semibold">August 6, 1991 (Giza/Cairo, EG)</dd>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/5">
+                  <dt class="text-slate-400">IMPRINT &amp; LABEL</dt>
+                  <dd class="text-cyanNeon font-semibold">IntoDeepRadio Records (Est. 2013)</dd>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/5">
+                  <dt class="text-slate-400">GLOBAL PUBLISHER</dt>
+                  <dd class="text-violet-300 font-semibold">Gaan Baksho Music (GBM) (2026)</dd>
+                </div>
+                <div class="flex justify-between pt-1">
+                  <dt class="text-slate-400">STUDIO DAW SUITE</dt>
+                  <dd class="text-slate-200">Ableton Live • Cubase • FL Studio • Magix</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STORY & GENESIS (AUGUST 6, 1991 -> 2003 -> 2005 -> 2010 -> 2013) -->
+    <section id="story" class="py-16 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">01 // BIOGRAPHY &amp; SONIC GENESIS</span>
+          <h2 class="font-syne text-3xl sm:text-4xl font-extrabold text-white mt-2">From Cairo Trance Awakening to IntoDeepRadio</h2>
+          <p class="text-slate-300 mt-4 text-base leading-relaxed">
+            Born on <strong class="text-amberWarm">August 6, 1991</strong> in Giza/Cairo, Egypt, Abdelaziz Nasser grew up surrounded by ancient monumental acoustics and a vibrant nocturnal city pulse. What started as a teenage fascination with electronic frequencies evolved into a lifelong dedication to emotional storytelling through sound.
+          </p>
+        </div>
+
+        <!-- 5-Milestone Chronological Genesis Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+          
+          <!-- 1991 -->
+          <div class="glass-surface glass-hover rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-amberWarm bg-amberWarm/10 px-2.5 py-1 rounded">AUG 6, 1991</span>
+              <h3 class="font-display font-bold text-white text-lg mt-3">Cairo &amp; Giza Roots</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Born in Giza/Cairo, Egypt. Absorbed the rhythmic heritage of Egyptian percussion alongside early exposure to global radio broadcasts.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 font-mono text-[11px] text-slate-400">Origin Point</div>
+          </div>
+
+          <!-- 2003 -->
+          <div class="glass-surface glass-hover rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-cyanNeon bg-cyanNeon/10 px-2.5 py-1 rounded">2003</span>
+              <h3 class="font-display font-bold text-white text-lg mt-3">First Electronic Spark</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Engaged deeply with electronic dance music at age 12, captivated by synthesized melodies, rolling basslines, and atmospheric tension.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 font-mono text-[11px] text-slate-400">Early Discovery</div>
+          </div>
+
+          <!-- 2005 -->
+          <div class="glass-surface glass-hover rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-violet-300 bg-violetNeon/20 px-2.5 py-1 rounded">2005</span>
+              <h3 class="font-display font-bold text-white text-lg mt-3">The Trance Awakening</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Experienced a defining creative turning point through early 2000s trance—inspired by lifelong creative benchmark <strong class="text-white">Armin van Buuren</strong> (<em>A State of Trance / ASOT</em>) and <strong class="text-white">Tiësto</strong>.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 font-mono text-[11px] text-violet-300">ASOT &amp; Trance Catalyst</div>
+          </div>
+
+          <!-- 2010 -->
+          <div class="glass-surface glass-hover rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-cyanNeon bg-cyanNeon/10 px-2.5 py-1 rounded">2010</span>
+              <h3 class="font-display font-bold text-white text-lg mt-3">Self-Taught Studio Craft</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Began teaching himself sound design, synthesis, and arrangement across <strong class="text-white">Magix Music Maker, FL Studio, Cubase, and Ableton Live</strong>.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 font-mono text-[11px] text-slate-400">4-DAW Production Mastery</div>
+          </div>
+
+          <!-- Late 2013 -->
+          <div class="glass-surface glass-hover rounded-2xl p-5 flex flex-col justify-between border border-cyanNeon/30">
+            <div>
+              <span class="font-mono text-xs font-bold text-obsidian bg-cyanNeon px-2.5 py-1 rounded">LATE 2013</span>
+              <h3 class="font-display font-bold text-white text-lg mt-3">IntoDeepRadio &amp; Debut</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Founded <strong class="text-white">IntoDeepRadio</strong> in Cairo and released his first public track on SoundCloud: <em>"Weela - Let The Old Come Back vs Jerf My Trip (Burak Zorlu Mix) (D.J Zi mashup)"</em>.
+              </p>
+            </div>
+            <a href="https://on.soundcloud.com/ZSp6kOpnyFyEAWko4x" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-cyanNeon hover:underline flex items-center justify-between">
+              <span>Listen to 2013 Debut</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHY INTODEEPRADIO EVOLVED INTO A RECORD LABEL & WHAT WE OFFER RISING STARS -->
+    <section id="label" class="py-16 sm:py-24 border-b border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Transformation Narrative Banner -->
+        <div class="glass-surface rounded-3xl p-7 sm:p-10 border border-violetNeon/30 mb-14 bg-gradient-to-br from-cardSurface via-midnight to-obsidian">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violetNeon/20 text-violet-300 font-mono text-xs">
+                <i class="fa-solid fa-record-vinyl"></i> 02 // THE EVOLUTION: RADIO SERIES TO GLOBAL RECORD LABEL
+              </div>
+              <h2 class="font-syne text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                Why IntoDeepRadio Evolved From a Weekly Set Mix Into <span class="text-cyanNeon">IntoDeepRadio Records</span>
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                As the weekly broadcasts climbed into the <strong class="text-amberWarm">Mixcloud Top-50 Genre Charts</strong> and DJ.ZI's own studio catalog expanded to over <strong class="text-cyanNeon">91+ original releases</strong>, a critical gap became clear: talented underground producers across Egypt, MENA, and the wider world had extraordinary music, yet lacked transparent global distribution, clean metadata structuring, and fair rights protection.
+              </p>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                As the weekly broadcasts climbed into the <strong class="text-amberWarm">Mixcloud Top-50 Genre Charts</strong> and DJ.ZI's own studio catalog expanded to over <strong class="text-cyanNeon">70+ original productions</strong>, a critical gap became clear: talented underground producers across Egypt, MENA, and the wider world had extraordinary music, yet lacked transparent global distribution, clean metadata structuring, and fair rights protection.
+              </p>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                In <strong class="text-white">2026</strong>, Abdelaziz Nasser officially transformed the platform into <strong class="text-cyanNeon">IntoDeepRadio Records</strong>—a full-fledged independent electronic record label backed by a worldwide master administration, monetization, and publishing agreement with <strong class="text-amberWarm">Gaan Baksho Music (GBM)</strong>—built to bridge North African/Middle Eastern sonic heritage with global streaming storefronts.
+              </p>
+            </div>
+
+            <!-- Evolution Flow Visual Card -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="p-4 rounded-2xl bg-obsidian/90 border border-white/10 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amberWarm/15 text-amberWarm flex items-center justify-center font-mono font-bold text-sm shrink-0">2013</div>
+                <div>
+                  <h4 class="font-display font-bold text-white text-sm">Weekly Underground Mix Series</h4>
+                  <p class="text-xs text-slate-400">Curating Deep House, Melodic Techno &amp; Progressive journeys from Cairo.</p>
+                </div>
+              </div>
+              <div class="flex justify-center text-violetNeon text-sm"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="p-4 rounded-2xl bg-obsidian/90 border border-white/10 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-violetNeon/20 text-violet-300 flex items-center justify-center font-mono font-bold text-sm shrink-0">2021+</div>
+                <div>
+                  <h4 class="font-display font-bold text-white text-sm">Charted Global Community</h4>
+                  <p class="text-xs text-slate-400">Breaking Top-50 Mixcloud charts &amp; building a dedicated global listener base.</p>
+                </div>
+              </div>
+              <div class="flex justify-center text-cyanNeon text-sm"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="p-4 rounded-2xl bg-cyanNeon/10 border border-cyanNeon/40 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-cyanNeon text-obsidian flex items-center justify-center font-mono font-bold text-sm shrink-0">2026</div>
+                <div>
+                  <h4 class="font-display font-bold text-white text-sm">IntoDeepRadio Records (GBM Partner)</h4>
+                  <p class="text-xs text-cyanNeon/90">Full-scale independent label empowering rising stars with global DSP release &amp; A&amp;R.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- What DJ.ZI & IntoDeepRadio Records Offer Rising Stars -->
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amberWarm">03 // ARTIST DEVELOPMENT &amp; LABEL SERVICES</span>
+            <h3 class="font-syne text-2xl sm:text-3xl font-extrabold text-white mt-1.5">What DJ.ZI &amp; IntoDeepRadio Records Offer Rising Stars</h3>
+          </div>
+          <button onclick="openDemoModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-violetNeon to-indigo-500 text-white font-display font-bold text-xs sm:text-sm shadow-lg shadow-violetNeon/25 hover:brightness-110 transition self-start sm:self-auto">
+            <i class="fa-solid fa-paper-plane mr-2"></i>Pitch Your Demo / Collab
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Pillar 1 -->
+          <div class="glass-surface violet-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyanNeon/15 border border-cyanNeon/30 text-cyanNeon flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-earth-americas"></i>
+              </div>
+              <span class="font-mono text-[11px] text-cyanNeon">PILLAR 01</span>
+              <h4 class="font-display font-bold text-white text-lg mt-1">Global Master Distribution &amp; Monetization</h4>
+              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                Worldwide delivery across <strong class="text-white">Spotify, Apple Music, Anghami, Amazon Music, Deezer, Tidal, Boomplay, YouTube Music, and Audiomack</strong>—backed by publishing administration and <strong class="text-cyanNeon">YouTube Content ID</strong> protection via Gaan Baksho Music (GBM).
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 font-mono text-[11px] text-slate-400">100% Transparent Royalty Pipeline</div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="glass-surface violet-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-violetNeon/20 border border-violetNeon/40 text-violet-300 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <span class="font-mono text-[11px] text-violet-300">PILLAR 02</span>
+              <h4 class="font-display font-bold text-white text-lg mt-1">A&amp;R, Sound Design &amp; Production Guidance</h4>
+              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                Hands-on arrangement feedback, low-end &amp; stereo-field sonic refinement, and genre positioning across <strong class="text-white">Melodic Techno, Progressive House, Deep House, Organic/Afro House, and Cinematic Electronica</strong>.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 font-mono text-[11px] text-slate-400">Direct Producer-to-Producer Mentorship</div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="glass-surface violet-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amberWarm/15 border border-amberWarm/30 text-amberWarm flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-barcode"></i>
+              </div>
+              <span class="font-mono text-[11px] text-amberWarm">PILLAR 03</span>
+              <h4 class="font-display font-bold text-white text-lg mt-1">Metadata, ISRC/UPC &amp; Search Entity Structuring</h4>
+              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                Clean ISRC/UPC catalog registration, official artist profile verification (Spotify for Artists, Apple Music, YouTube OAC), and cross-platform metadata accuracy so rising stars own their digital footprint from day one.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 font-mono text-[11px] text-slate-400">Verified Knowledge &amp; Catalog Identity</div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="glass-surface violet-hover rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+              <span class="font-mono text-[11px] text-emerald-400">PILLAR 04</span>
+              <h4 class="font-display font-bold text-white text-lg mt-1">Promotional Amplification &amp; Mix Curation</h4>
+              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                Premiere &amp; feature placement inside the charted <strong class="text-white">IntoDeepRadio DJ mix series</strong>, Feature.fm smart-link campaign architecture, custom audio visualizers, and synchronized show aesthetics.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 font-mono text-[11px] text-slate-400">Global Radio &amp; Visual Spotlight</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VERIFIED SET MIXES, MIXCLOUD CHART RANKINGS & VISUAL SHOW CRAFT -->
+    <section id="mixes" class="py-16 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amberWarm">04 // CHARTED BROADCASTS &amp; LIVE PERFORMANCES</span>
+            <h2 class="font-syne text-3xl sm:text-4xl font-extrabold text-white mt-2">IntoDeepRadio Set Mixes &amp; Mixcloud Rankings</h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              11+ official IntoDeepRadio episodes and thematic live mixes streamed globally on Mixcloud—breaking into Top-50 international genre charts.
+            </p>
+          </div>
+          <a href="https://www.mixcloud.com/djzi_official/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-surface border border-amberWarm/40 text-amberWarm font-mono text-xs font-bold hover:bg-amberWarm/10 transition self-start md:self-auto">
+            <i class="fa-brands fa-mixcloud text-base"></i>
+            Listen on Mixcloud (djzi_official)
+          </a>
+        </div>
+
+        <!-- Highlighted Chart-Peaking Episodes -->
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <!-- Chart Peak Card 1 -->
+          <div class="glass-surface amber-hover rounded-2xl p-6 border border-amberWarm/30 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-amberWarm text-obsidian font-mono text-xs font-extrabold">
+                <i class="fa-solid fa-trophy mr-1"></i> CHART PEAK #44 &amp; #56
+              </span>
+              <span class="font-mono text-xs text-slate-400">INTODEEPRADIO SERIES</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">IntoDeepRadio Vol. 6</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Hypnotic minimal tech and deep melodic groove session that climbed the global Mixcloud charts to peak at <strong class="text-amberWarm">#44 in Minimal Tech House</strong> and <strong class="text-cyanNeon">#56 in Electronic Dance Music</strong>.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded bg-white/5 text-amberWarm">#44 Minimal Tech House</span>
+                <span class="px-2.5 py-1 rounded bg-white/5 text-cyanNeon">#56 EDM</span>
+              </div>
+              <a href="https://www.mixcloud.com/djzi_official/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-white hover:text-amberWarm transition">
+                Stream Episode <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Chart Peak Card 2 -->
+          <div class="glass-surface amber-hover rounded-2xl p-6 border border-cyanNeon/30 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-cyanNeon text-obsidian font-mono text-xs font-extrabold">
+                <i class="fa-solid fa-trophy mr-1"></i> CHART PEAK #49 &amp; #76
+              </span>
+              <span class="font-mono text-xs text-slate-400">INTODEEPRADIO SERIES</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">IntoDeepRadio With DJ.ZI Vol. 4</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Atmospheric deep house and melodic progression mix peaking at <strong class="text-cyanNeon">#49 in Electronic Dance Music</strong> and <strong class="text-violet-300">#76 in Deep House</strong> on Mixcloud.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded bg-white/5 text-cyanNeon">#49 EDM</span>
+                <span class="px-2.5 py-1 rounded bg-white/5 text-violet-300">#76 Deep House</span>
+              </div>
+              <a href="https://www.mixcloud.com/djzi_official/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-white hover:text-cyanNeon transition">
+                Stream Episode <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Set Mix Archive Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+          <div class="glass-surface glass-hover rounded-2xl p-5">
+            <span class="font-mono text-[11px] text-cyanNeon">LIVE LOCATION SET // DAHAB</span>
+            <h4 class="font-display font-bold text-white text-base mt-1">IntoDeepRadio With DJ.ZI Vol. 11</h4>
+            <p class="text-xs text-slate-400 mt-1.5">New Year Live Mix recorded at Yalla Bar, Dahab, Red Sea.</p>
+          </div>
+
+          <div class="glass-surface glass-hover rounded-2xl p-5">
+            <span class="font-mono text-[11px] text-violet-300">SPECIAL EDITION // EPISODE 10</span>
+            <h4 class="font-display font-bold text-white text-base mt-1">IntoDeepRadio With DJ.ZI Vol. 10</h4>
+            <p class="text-xs text-slate-400 mt-1.5">Christmas NightCore Mix-2 — high-energy nocturnal festival curation.</p>
+          </div>
+
+          <div class="glass-surface glass-hover rounded-2xl p-5">
+            <span class="font-mono text-[11px] text-amberWarm">THEMATIC SERIES // 2021</span>
+            <h4 class="font-display font-bold text-white text-base mt-1">Progressive House &amp; Techno 2021</h4>
+            <p class="text-xs text-slate-400 mt-1.5">Mixed By DJ.ZI (DJZI) — peak-time progressive &amp; underground techno journey.</p>
+          </div>
+
+          <div class="glass-surface glass-hover rounded-2xl p-5">
+            <span class="font-mono text-[11px] text-amberWarm">THEMATIC SERIES // 2021</span>
+            <h4 class="font-display font-bold text-white text-base mt-1">Best House Music Part 1</h4>
+            <p class="text-xs text-slate-400 mt-1.5">Mixed By DJ.ZI (DJZI) — soulful, groovy, and deep house essentials.</p>
+          </div>
+
+          <div class="glass-surface glass-hover rounded-2xl p-5">
+            <span class="font-mono text-[11px] text-amberWarm">ANNUAL RETROSPECTIVE // 2021</span>
+            <h4 class="font-display font-bold text-white text-base mt-1">Year Mix 2021 Best Hits</h4>
+            <p class="text-xs text-slate-400 mt-1.5">Mixed By DJ.ZI (DJZI) — defining electronic anthems of 2021.</p>
+          </div>
+
+          <div class="glass-surface glass-hover rounded-2xl p-5">
+            <span class="font-mono text-[11px] text-slate-400">CLASSIC ARCHIVE // 2016 – RETRO</span>
+            <h4 class="font-display font-bold text-white text-base mt-1">Dance House 90s Vol. 2 &amp; 80s Party Vol. 1</h4>
+            <p class="text-xs text-slate-400 mt-1.5">Includes <em>80s Party Vol. 1 Mix &amp; Edit (2016)</em> — custom re-edits and classic club nostalgia.</p>
+          </div>
+        </div>
+
+        <!-- Visual & Live Show Craft Strip -->
+        <div class="glass-surface rounded-2xl p-6 border border-cyanNeon/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyanNeon/10 text-cyanNeon flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-white text-base">Live Visual &amp; Synchronized Show Architecture</h4>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Every DJ.ZI performance and video broadcast integrates <strong class="text-white">custom synchronized hardware lighting, MIDI-triggered lighting shifts, and cinematic color grading</strong>—translating sub-bass frequencies into an immersive visual atmosphere.
+              </p>
+            </div>
+          </div>
+          <a href="https://www.youtube.com/@DJ.Zi_official" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-mono text-xs font-semibold shrink-0 transition">
+            <i class="fa-brands fa-youtube mr-1.5"></i>Watch Visual Sets
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPLETE MASTER DISCOGRAPHY (ALL 73 RELEASES — SEARCHABLE & FILTERABLE) -->
+    <section id="discography" class="py-16 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">05 // COMPLETE VERIFIED CATALOG</span>
+            <h2 class="font-syne text-3xl sm:text-4xl font-extrabold text-white mt-2">
+              Master Discography (<span id="total-catalog-badge" class="text-cyanNeon">91+</span> Releases)
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Featuring 73 highlighted releases indexed below out of <strong class="text-cyanNeon">91+ total tracks released</strong> across global DSPs—including full-length album <em class="text-amberWarm">Valley Of Peace</em>, remixes, and historic 2013 debut via <strong class="text-white">IntoDeepRadio Records / Gaan Baksho Music (GBM)</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30">
+              Showing <strong id="visible-count">73</strong> indexed of 91+ total
+            </span>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="glass-surface rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="catalog-search" oninput="renderCatalog()"
+                   placeholder="Search indexed releases from the 91+ catalog by title, vibe, or link type (e.g., Anubis, Nile, Pharaoh, Valley Of Peace)..."
+                   class="w-full bg-obsidian border border-white/10 focus:border-cyanNeon rounded-xl pl-11 pr-10 py-3 text-sm text-white placeholder-slate-500 outline-none transition">
+            <button onclick="clearCatalogSearch()" id="clear-search-btn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-mono">
+              CLEAR
+            </button>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setCatalogFilter('all')" id="cat-btn-all" class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold bg-cyanNeon text-obsidian transition">
+              All Indexed (73 / 91+ Total)
+            </button>
+            <button onclick="setCatalogFilter('direct')" id="cat-btn-direct" class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition">
+              Direct Stream Links (23)
+            </button>
+            <button onclick="setCatalogFilter('egypt')" id="cat-btn-egypt" class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition">
+              Egyptian &amp; Desert Heritage
+            </button>
+            <button onclick="setCatalogFilter('album')" id="cat-btn-album" class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition">
+              Albums &amp; Remixes
+            </button>
+          </div>
+        </div>
+
+        <!-- Discography Cards Grid -->
+        <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated dynamically with all 73 verified tracks -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. COMPLETE OFFICIAL LINKS & DIGITAL ECOSYSTEM -->
+    <section id="ecosystem" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">06 // VERIFIED GLOBAL PRESENCE</span>
+          <h2 class="font-syne text-3xl sm:text-4xl font-extrabold text-white mt-2">Official Streaming, Audio &amp; Social Ecosystem</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Every verified global DSP, MENA streaming portal, SoundCloud stem &amp; commercial vault, YouTube artist portal, and official social channel for DJ.ZI (DJZI) &amp; Abdelaziz Nasser.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          
+          <!-- Column 1: Global & Regional Streaming DSPs (10 Links) -->
+          <div class="glass-surface rounded-2xl p-6 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-headphones text-cyanNeon"></i>
+                <h3 class="font-display font-bold text-white text-base">Streaming Platforms (DSPs)</h3>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">10 PORTALS</span>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+              <a href="https://ffm.bio/djzi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-cyanNeon/15 hover:bg-cyanNeon/25 border border-cyanNeon/40 text-cyanNeon font-semibold transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-link w-4 text-center"></i> Central Smartlink Hub (ffm.bio)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+              <a href="https://open.spotify.com/artist/2CdlguIvW5MQhynoM2wG35" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-spotify text-emerald-400 w-4 text-center"></i> Spotify Official Artist Profile</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-emerald-400"></i>
+              </a>
+              <a href="https://music.apple.com/eg/artist/dj-zi/6771063868" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-apple text-rose-400 w-4 text-center"></i> Apple Music Profile</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-rose-400"></i>
+              </a>
+              <a href="https://music.amazon.com/artists/B0H2BMDGVH/dj-zi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-sky-500/10 border border-transparent hover:border-sky-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-amazon text-sky-400 w-4 text-center"></i> Amazon Music Artist Hub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-sky-400"></i>
+              </a>
+              <a href="https://open.anghami.com/zro6Hyoly3b" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-purple-500/10 border border-transparent hover:border-purple-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-music text-purple-400 w-4 text-center"></i> Anghami Profile (Direct Link 1)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-purple-400"></i>
+              </a>
+              <a href="https://play.anghami.com/artist/28542886" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-purple-500/10 border border-transparent hover:border-purple-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-compact-disc text-purple-300 w-4 text-center"></i> Anghami Profile (Direct Link 2)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-purple-300"></i>
+              </a>
+              <a href="https://www.deezer.com/us/artist/391905621" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-deezer text-indigo-400 w-4 text-center"></i> Deezer Global Artist Hub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-indigo-400"></i>
+              </a>
+              <a href="https://tidal.com/artist/79854648" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-cyanNeon/10 border border-transparent hover:border-cyanNeon/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-gem text-cyanNeon w-4 text-center"></i> Tidal Lossless Catalog</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-cyanNeon"></i>
+              </a>
+              <a href="https://www.boomplay.com/artists/131727884" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-teal-500/10 border border-transparent hover:border-teal-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-play text-teal-400 w-4 text-center"></i> Boomplay Music Hub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-teal-400"></i>
+              </a>
+              <a href="https://audiomack.com/djzi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-amberWarm/10 border border-transparent hover:border-amberWarm/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-fire text-amberWarm w-4 text-center"></i> Audiomack Artist Hub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-amberWarm"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 2: YouTube, SoundCloud & Mixcloud Portals (6 Links) -->
+          <div class="glass-surface rounded-2xl p-6 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-wave-square text-violet-300"></i>
+                <h3 class="font-display font-bold text-white text-base">Video, Sets &amp; SoundCloud</h3>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">6 PORTALS</span>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+              <a href="https://www.youtube.com/@DJ.Zi_official" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-red-500/10 border border-transparent hover:border-red-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-youtube text-red-500 w-4 text-center"></i> YouTube Official Artist Channel (OAC)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-red-400"></i>
+              </a>
+              <a href="https://www.youtube.com/channel/UCCEB1ANgX7VFTOnna-Ut00g" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-red-500/10 border border-transparent hover:border-red-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-server text-red-400 w-4 text-center"></i> YouTube Topic Channel (GBM)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-red-400"></i>
+              </a>
+              <a href="https://soundcloud.com/djzi-music" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-orange-500/10 border border-transparent hover:border-orange-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-soundcloud text-orange-400 w-4 text-center"></i> SoundCloud Commercial Releases</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-orange-400"></i>
+              </a>
+              <a href="https://soundcloud.com/djzi_official" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-orange-500/10 border border-transparent hover:border-orange-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-layer-group text-orange-300 w-4 text-center"></i> SoundCloud Archive &amp; Stems</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-orange-300"></i>
+              </a>
+              <a href="https://www.mixcloud.com/djzi_official/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-sky-500/10 border border-transparent hover:border-sky-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-mixcloud text-sky-400 w-4 text-center"></i> Mixcloud Performance Hub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-sky-400"></i>
+              </a>
+              <a href="https://on.soundcloud.com/ZSp6kOpnyFyEAWko4x" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-amberWarm/10 hover:bg-amberWarm/20 border border-amberWarm/30 text-amberWarm font-medium transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-clock-rotate-left w-4 text-center"></i> Historic 2013 SoundCloud Mashup</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 3: Social, Director & Verification Portals (6 Links) -->
+          <div class="glass-surface rounded-2xl p-6 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-at text-amberWarm"></i>
+                <h3 class="font-display font-bold text-white text-base">Social &amp; Official Identity</h3>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">6 PORTALS</span>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+              <a href="https://www.instagram.com/dj.zi_official/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-pink-500/10 border border-transparent hover:border-pink-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-instagram text-pink-400 w-4 text-center"></i> Instagram (@dj.zi_official)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-pink-400"></i>
+              </a>
+              <a href="https://www.tiktok.com/@dj.zi_official" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-cyanNeon/10 border border-transparent hover:border-cyanNeon/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-tiktok text-cyanNeon w-4 text-center"></i> TikTok (@dj.zi_official)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-cyanNeon"></i>
+              </a>
+              <a href="https://www.facebook.com/DJZI.Official/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-blue-500/10 border border-transparent hover:border-blue-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-facebook text-blue-400 w-4 text-center"></i> Facebook Official Artist Page</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-blue-400"></i>
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=100094016118555" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-blue-500/10 border border-transparent hover:border-blue-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-user text-blue-300 w-4 text-center"></i> Facebook Personal Profile</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-blue-300"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/abdelaziznasser-djzi/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-sky-500/10 border border-transparent hover:border-sky-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-linkedin text-sky-400 w-4 text-center"></i> LinkedIn Executive Director</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-sky-400"></i>
+              </a>
+              <a href="http://confirm.udacity.com/GTLFDLUK" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/30 text-slate-200 hover:text-white transition group">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-certificate text-emerald-400 w-4 text-center"></i> Udacity Growth Verification</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-emerald-400"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cyanNeon"></span>
+        <span class="text-white font-bold">ABDELAZIZ NASSER — DJ.ZI (DJZI)</span>
+        <span>• Born August 6, 1991 • Cairo, Egypt</span>
+      </div>
+      <div class="text-center sm:text-right">
+        IntoDeepRadio Records (Est. 2013) • Worldwide Master Publishing by Gaan Baksho Music (GBM)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive A&R Demo & Collaboration Pitch Modal -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="glass-surface rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-violetNeon/50 shadow-2xl relative">
+      <button onclick="closeDemoModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violetNeon/20 text-violet-300 font-mono text-xs mb-3">
+        <i class="fa-solid fa-record-vinyl"></i> INTODEEPRADIO RECORDS // A&amp;R DESK
+      </div>
+      <h3 class="font-syne text-2xl font-extrabold text-white">Submit Your Demo or Collab Pitch</h3>
+      <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+        Build a structured A&amp;R pitch for DJ.ZI &amp; IntoDeepRadio Records (Melodic Techno, Progressive House, Deep House, Organic/Afro House, Cinematic Electronica).
+      </p>
+
+      <form onsubmit="handleDemoPitch(event)" class="mt-5 space-y-3.5">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">ARTIST / ALIAS NAME *</label>
+            <input type="text" id="pitch-artist" required placeholder="e.g., Nova Pulse" class="w-full bg-obsidian border border-white/10 focus:border-cyanNeon rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">SUBGENRE *</label>
+            <select id="pitch-genre" class="w-full bg-obsidian border border-white/10 focus:border-cyanNeon rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+              <option>Cinematic Melodic Techno</option>
+              <option>Deep Progressive House</option>
+              <option>Deep House / Minimal Tech</option>
+              <option>Organic / Afro House</option>
+              <option>Cinematic Electronica</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] text-slate-400 mb-1">TRACK TITLE &amp; BPM / KEY *</label>
+          <input type="text" id="pitch-track" required placeholder="e.g., Mirage Dawn (Original Mix) — 123 BPM / G Minor" class="w-full bg-obsidian border border-white/10 focus:border-cyanNeon rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] text-slate-400 mb-1">PRIVATE STREAM LINK (SoundCloud / Dropbox / Google Drive) *</label>
+          <input type="url" id="pitch-link" required placeholder="https://soundcloud.com/..." class="w-full bg-obsidian border border-white/10 focus:border-cyanNeon rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] text-slate-400 mb-1">SUPPORT NEEDED FROM INTODEEPRADIO RECORDS</label>
+          <select id="pitch-support" class="w-full bg-obsidian border border-white/10 focus:border-cyanNeon rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+            <option>Full Label Release + GBM Global Distribution</option>
+            <option>A&amp;R Sound Design &amp; Arrangement Feedback</option>
+            <option>IntoDeepRadio Mix Series Premiere Feature</option>
+            <option>Official Remix / Collaboration with DJ.ZI</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-display font-bold text-xs hover:brightness-110 transition">
+            Generate &amp; Copy Formatted A&amp;R Pitch
+          </button>
+          <a href="https://www.instagram.com/dj.zi_official/" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-white transition">
+            DM @dj.zi_official
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 glass-surface border border-cyanNeon/50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-mono text-white max-w-sm">
+    <i class="fa-solid fa-circle-check text-cyanNeon text-base shrink-0"></i>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    // COMPLETE VERIFIED DISCOGRAPHY (ALL 73 RELEASES — ZERO OMISSIONS)
+    const masterDiscography = [
+      { id: 1, title: "Anubis Rise (Original Mix)", url: "https://www.youtube.com/watch?v=CMvJM9zkvf0", platform: "YouTube", category: "egypt", tag: "Cinematic Melodic Techno" },
+      { id: 2, title: "Let's Dance (Original Mix)", url: "https://www.youtube.com/watch?v=3_kHhHt5HBU", platform: "YouTube", category: "single", tag: "Melodic Techno" },
+      { id: 3, title: "Citadel Pressure (Original Mix)", url: "https://www.youtube.com/watch?v=TfiigUTr09g", platform: "YouTube", category: "egypt", tag: "Deep Tech / Melodic" },
+      { id: 4, title: "Acid Horizon (Original Mix)", url: "https://www.youtube.com/watch?v=RMQ4rjzl2us", platform: "YouTube", category: "single", tag: "Hypnotic Minimal Techno" },
+      { id: 5, title: "Future Life (Original Mix)", url: "https://www.youtube.com/watch?v=--4_ZDA4Q18", platform: "YouTube", category: "single", tag: "Melodic Techno" },
+      { id: 6, title: "Sahra's Echo (Original Mix)", url: "https://www.youtube.com/watch?v=c_SIey_EsHA", platform: "YouTube", category: "egypt", tag: "Desert Atmospheric Progressive" },
+      { id: 7, title: "Running In the Sun (Original Mix)", url: "https://www.youtube.com/watch?v=tkPvku_3GNE", platform: "YouTube", category: "single", tag: "Deep Progressive House" },
+      { id: 8, title: "Live It (Original Mix)", url: "https://www.youtube.com/watch?v=nL7JY-4f7do", platform: "YouTube", category: "single", tag: "Melodic Techno" },
+      { id: 9, title: "In Progress (Original Mix)", url: "https://www.youtube.com/watch?v=XcHP5iuKosc", platform: "YouTube", category: "single", tag: "Progressive House" },
+      { id: 10, title: "Leap Of Faith (Original Mix)", url: "https://www.youtube.com/watch?v=X0GcmpwSu7o", platform: "YouTube", category: "single", tag: "Cinematic Melodic Techno" },
+      { id: 11, title: "No Edit (Original Mix)", url: "https://www.youtube.com/watch?v=dqIDsaXbs0I", platform: "YouTube", category: "single", tag: "Underground Techno" },
+      { id: 12, title: "Waiting For The Moment (Original Mix)", url: "https://www.youtube.com/watch?v=Zi5EeE-xrS4", platform: "YouTube", category: "single", tag: "Melodic Progressive" },
+      { id: 13, title: "Golden Pulse (Original Mix)", url: "https://www.youtube.com/watch?v=ZNmEzHV2QQM", platform: "YouTube", category: "single", tag: "Melodic Techno" },
+      { id: 14, title: "Luminous Night (Original Mix)", url: "https://www.youtube.com/watch?v=4_NaVCxbvvY", platform: "YouTube", category: "single", tag: "Deep Progressive House" },
+      { id: 15, title: "Point Of Light (Original Mix)", url: "https://www.youtube.com/watch?v=EzajdXNCk4A", platform: "YouTube", category: "single", tag: "Cinematic Electronica" },
+      { id: 16, title: "Wonder One (Original Mix)", url: "https://www.youtube.com/watch?v=NIKV-jcBS4M", platform: "YouTube", category: "single", tag: "Melodic Techno" },
+      { id: 17, title: "Neon Abyss (Original Mix)", url: "https://www.youtube.com/watch?v=rI6HsKz7nMs", platform: "YouTube", category: "single", tag: "Dark Melodic Techno" },
+      { id: 18, title: "Falcon Dance (Original Mix)", url: "https://www.youtube.com/watch?v=rbu7WPzxydo", platform: "YouTube", category: "egypt", tag: "Organic / Melodic Techno" },
+      { id: 19, title: "New Wave (Original Mix)", url: "https://www.youtube.com/watch?v=bxlUyNF9Yxs", platform: "YouTube", category: "single", tag: "Progressive Techno" },
+      { id: 20, title: "IntoDeepRadio (Original Mix)", url: "https://www.youtube.com/watch?v=BuebY6MSvO0", platform: "YouTube", category: "single", tag: "Label Anthem" },
+      { id: 21, title: "IntoDeepRadio (ZI Remix)", url: "https://audiomack.com/djzi/song/intodeepradio-zi-remix", platform: "Audiomack", category: "album", tag: "Official Label Remix" },
+      { id: 22, title: "Ancestral Cadence", url: "https://ffm.to/ancestral-cadence", platform: "Smartlink", category: "egypt", tag: "Featured Smartlink Release" },
+      { id: 23, title: "Valley Of Peace [ALBUM]", url: null, platform: "DSP", category: "album", tag: "Full-Length Album • IntoDeepRadio / GBM" },
+      { id: 24, title: "Sound Of the Open Sky (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Deep Progressive House" },
+      { id: 25, title: "Basement Symphony (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Cinematic Melodic Techno" },
+      { id: 26, title: "Black Glass Horizon (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Melodic Techno" },
+      { id: 27, title: "Spaces In Between (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Deep Progressive House" },
+      { id: 28, title: "Feral Circuit (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Peak-Time Melodic Techno" },
+      { id: 29, title: "Lights (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Deep Tech / Melodic" },
+      { id: 30, title: "Make It True (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Melodic House & Techno" },
+      { id: 31, title: "Black Hole (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Dark Cinematic Techno" },
+      { id: 32, title: "Sound OF Life (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Melodic Progressive" },
+      { id: 33, title: "Dark Oasis (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Desert Melodic Techno" },
+      { id: 34, title: "Sunlit Kinship (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Organic / Deep House" },
+      { id: 35, title: "Nile Empire Rise (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Egyptian Cinematic Techno" },
+      { id: 36, title: "Mistakes I've Made (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Emotive Melodic House" },
+      { id: 37, title: "No other way (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Deep Progressive" },
+      { id: 38, title: "Future Past (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Cinematic Electronica" },
+      { id: 39, title: "Back to basics (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Underground Deep Tech" },
+      { id: 40, title: "Cairo After Dark (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Cairo Nocturnal Techno" },
+      { id: 41, title: "Pharaoh's Pulse (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Egyptian Melodic Techno" },
+      { id: 42, title: "Desert Lights (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Atmospheric Progressive" },
+      { id: 43, title: "Amber Horizon (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Melodic Progressive House" },
+      { id: 44, title: "Velvet Mirage (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Deep Organic House" },
+      { id: 45, title: "Deep Pride (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Deep House" },
+      { id: 46, title: "Bendir Pride (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "North African Percussion Techno" },
+      { id: 47, title: "Nubian Pulse (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Afro / Organic Melodic Techno" },
+      { id: 48, title: "Jabal Fire (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Sinai Peak-Time Techno" },
+      { id: 49, title: "Tribal Pulse (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Organic / Afro House" },
+      { id: 50, title: "No Fear (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Driving Melodic Techno" },
+      { id: 51, title: "Pharaoh's Pride (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Egyptian Cinematic Techno" },
+      { id: 52, title: "Darb (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Middle Eastern Groove Techno" },
+      { id: 53, title: "Speed Of Light (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Progressive Trance / Techno" },
+      { id: 54, title: "Desert Pressure (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Hypnotic Desert Techno" },
+      { id: 55, title: "Wordless Story (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Cinematic Electronica" },
+      { id: 56, title: "Nile Pulse (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Egyptian Melodic House" },
+      { id: 57, title: "Kemet Ib I (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Ancient Kemet Cinematic Techno" },
+      { id: 58, title: "Arabian Rave (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "MENA Peak-Time Techno" },
+      { id: 59, title: "Quicksand (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Deep Progressive Techno" },
+      { id: 60, title: "Unbreakable (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Melodic Techno" },
+      { id: 61, title: "Free Soul (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Deep Progressive House" },
+      { id: 62, title: "New Dawn (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Melodic Progressive" },
+      { id: 63, title: "Always Shine (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Uplifting Melodic House" },
+      { id: 64, title: "Finding The Points (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Minimal Melodic Techno" },
+      { id: 65, title: "PINNACLE OF EVOLUTION (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Cinematic Peak Techno" },
+      { id: 66, title: "Wall of Fire (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Dark Techno" },
+      { id: 67, title: "CONFIDENT STRIKE (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Driving Techno" },
+      { id: 68, title: "Lava Fire (Original Mix)", url: null, platform: "DSP", category: "single", tag: "Peak-Time Melodic Techno" },
+      { id: 69, title: "Nile At Midnight (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Cairo Deep Melodic House" },
+      { id: 70, title: "Sands Under Pressure (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Desert Melodic Techno" },
+      { id: 71, title: "Rising Sun Over Tahrir (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Cairo Cinematic Anthem" },
+      { id: 72, title: "Vally Of The Kings (Original Mix)", url: null, platform: "DSP", category: "egypt", tag: "Luxor Cinematic Techno" },
+      { id: 73, title: "Weela - Let The Old Come Back vs Jerf My Trip (Burak Zorlu Mix) (D.J Zi mashup)", url: "https://on.soundcloud.com/ZSp6kOpnyFyEAWko4x", platform: "SoundCloud 2013", category: "album", tag: "Historic 2013 Public Debut" }
+    ];
+
+    let currentFilter = 'all';
+
+    function setCatalogFilter(filter) {
+      currentFilter = filter;
+      const btnIds = ['all', 'direct', 'egypt', 'album'];
+      btnIds.forEach(key => {
+        const btn = document.getElementById('cat-btn-' + key);
+        if (key === filter) {
+          btn.className = "px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold bg-cyanNeon text-obsidian transition";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition";
+        }
+      });
+      renderCatalog();
+    }
+
+    function clearCatalogSearch() {
+      document.getElementById('catalog-search').value = '';
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const searchInput = document.getElementById('catalog-search');
+      const query = searchInput.value.toLowerCase().trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const filtered = masterDiscography.filter(item => {
+        const matchesSearch = item.title.toLowerCase().includes(query) ||
+                              item.tag.toLowerCase().includes(query) ||
+                              item.platform.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (currentFilter === 'direct') return item.url !== null;
+        if (currentFilter === 'egypt') return item.category === 'egypt';
+        if (currentFilter === 'album') return item.category === 'album';
+        return true;
+      });
+
+      document.getElementById('visible-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-surface rounded-2xl p-10 text-center space-y-3">
+            <p class="font-mono text-sm text-slate-300">No releases matched "${searchInput.value}".</p>
+            <button onclick="clearCatalogSearch(); setCatalogFilter('all');" class="px-4 py-2 rounded-xl bg-cyanNeon text-obsidian font-mono text-xs font-bold">
+              Reset Catalog View
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const num = String(item.id).padStart(2, '0');
+        const isAlbum = item.title.includes('[ALBUM]');
+        const isDebut = item.id === 73;
+
+        let badgeClass = "bg-obsidian border-white/10 text-cyanNeon";
+        if (isAlbum) badgeClass = "bg-amberWarm/20 border-amberWarm/50 text-amberWarm";
+        if (isDebut) badgeClass = "bg-violetNeon/25 border-violetNeon/50 text-violet-300";
+
+        let actionHtml = '';
+        if (item.platform === 'YouTube') {
+          actionHtml = `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-300 font-mono text-[11px] font-semibold transition">
+              <i class="fa-brands fa-youtube"></i> Watch
+            </a>`;
+        } else if (item.platform === 'Audiomack') {
+          actionHtml = `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amberWarm/15 hover:bg-amberWarm/25 border border-amberWarm/35 text-amberWarm font-mono text-[11px] font-semibold transition">
+              <i class="fa-solid fa-fire"></i> Audiomack
+            </a>`;
+        } else if (item.platform === 'Smartlink') {
+          actionHtml = `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyanNeon/15 hover:bg-cyanNeon/25 border border-cyanNeon/40 text-cyanNeon font-mono text-[11px] font-semibold transition">
+              <i class="fa-solid fa-link"></i> Smartlink
+            </a>`;
+        } else if (item.platform === 'SoundCloud 2013') {
+          actionHtml = `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-orange-300 font-mono text-[11px] font-semibold transition">
+              <i class="fa-brands fa-soundcloud"></i> 2013 Debut
+            </a>`;
+        } else {
+          actionHtml = `
+            <a href="https://ffm.bio/djzi" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyanNeon/15 border border-white/10 hover:border-cyanNeon/40 text-slate-300 hover:text-cyanNeon font-mono text-[11px] font-semibold transition">
+              <i class="fa-solid fa-headphones"></i> Stream
+            </a>`;
+        }
+
+        return `
+          <div class="glass-surface glass-hover rounded-2xl p-4 flex items-center justify-between gap-3 group ${isAlbum ? 'border-amberWarm/30' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl border ${badgeClass} flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                ${num}
+              </div>
+              <div class="min-w-0">
+                <h4 class="font-display font-bold text-white text-sm truncate group-hover:text-cyanNeon transition" title="${item.title}">
+                  ${item.title}
+                </h4>
+                <div class="flex items-center gap-1.5 mt-1 font-mono text-[10px] text-slate-400 truncate">
+                  <span>${item.tag}</span>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0">
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // INTERACTIVE AUDIO SPECTRUM & HEADER EQ CANVAS VISUALIZERS
+    let visMode = 0;
+    const visModes = [
+      { name: "Melodic Pulse", color1: "#00e5ff", color2: "#7c4dff", speed: 0.045, freq: 0.035 },
+      { name: "Desert Bassline", color1: "#ffb300", color2: "#00e5ff", speed: 0.065, freq: 0.05 },
+      { name: "ASOT Trance Lift", color1: "#7c4dff", color2: "#ff4081", speed: 0.08, freq: 0.025 }
+    ];
+
+    function toggleVisualizerMode() {
+      visMode = (visMode + 1) % visModes.length;
+      document.getElementById('vis-mode-btn').textContent = "Mode: " + visModes[visMode].name;
+    }
+
+    function initVisualizers() {
+      const headerCanvas = document.getElementById('header-eq-canvas');
+      const hCtx = headerCanvas.getContext('2d');
+      const heroCanvas = document.getElementById('hero-spectrum-canvas');
+      const ctx = heroCanvas.getContext('2d');
+
+      function resizeHeroCanvas() {
+        const rect = heroCanvas.parentElement.getBoundingClientRect();
+        heroCanvas.width = rect.width;
+        heroCanvas.height = 176;
+      }
+      resizeHeroCanvas();
+      window.addEventListener('resize', resizeHeroCanvas);
+
+      heroCanvas.addEventListener('click', toggleVisualizerMode);
+
+      let phase = 0;
+
+      function animate() {
+        const mode = visModes[visMode];
+        phase += mode.speed;
+
+        // 1. Header mini EQ bars
+        hCtx.clearRect(0, 0, headerCanvas.width, headerCanvas.height);
+        const bars = 4;
+        for (let i = 0; i < bars; i++) {
+          const h = 4 + Math.abs(Math.sin(phase * 1.6 + i * 1.1)) * 12;
+          hCtx.fillStyle = i % 2 === 0 ? mode.color1 : mode.color2;
+          hCtx.fillRect(2 + i * 5.5, headerCanvas.height - h, 3.5, h);
+        }
+
+        // 2. Hero Waveform & Frequency Spectrum
+        const w = heroCanvas.width;
+        const h = heroCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle center baseline
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        // Frequency vertical bars
+        const barCount = Math.floor(w / 8);
+        for (let i = 0; i < barCount; i++) {
+          const norm = i / barCount;
+          const envelope = Math.sin(norm * Math.PI);
+          const wave = Math.sin(i * 0.25 + phase * 2) * Math.cos(i * 0.12 - phase);
+          const barHeight = Math.max(4, Math.abs(wave) * envelope * (h * 0.68));
+
+          const grad = ctx.createLinearGradient(0, h / 2 - barHeight / 2, 0, h / 2 + barHeight / 2);
+          grad.addColorStop(0, mode.color1);
+          grad.addColorStop(1, mode.color2);
+
+          ctx.fillStyle = grad;
+          ctx.globalAlpha = 0.75;
+          ctx.fillRect(i * 8 + 2, h / 2 - barHeight / 2, 4, barHeight);
+        }
+
+        // Smooth melodic synth curve overlay
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        for (let x = 0; x < w; x += 3) {
+          const normX = x / w;
+          const env = Math.sin(normX * Math.PI);
+          const y = h / 2 + Math.sin(x * mode.freq + phase * 2.2) * env * 34;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // MODAL & COPY HELPERS
+    function openDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleDemoPitch(e) {
+      e.preventDefault();
+      const artist = document.getElementById('pitch-artist').value.trim();
+      const genre = document.getElementById('pitch-genre').value;
+      const track = document.getElementById('pitch-track').value.trim();
+      const link = document.getElementById('pitch-link').value.trim();
+      const support = document.getElementById('pitch-support').value;
+
+      const pitchText = `INTODEEPRADIO RECORDS // A&R DEMO PITCH\nArtist: ${artist}\nTrack: ${track}\nGenre: ${genre}\nStream Link: ${link}\nRequested Support: ${support}`;
+
+      copyToClipboard(pitchText, "A&R pitch formatted & copied! Paste directly to @dj.zi_official.");
+      closeDemoModal();
+    }
+
+    function copyPressBio() {
+      const bio = "Abdelaziz Nasser (born August 6, 1991 in Giza/Cairo, Egypt), known professionally as DJ.ZI (DJZI), is an Egyptian electronic music producer, DJ, and Founder & Executive Director of IntoDeepRadio Records. Inspired by early 2000s trance and Armin van Buuren (ASOT), he launched IntoDeepRadio in late 2013 and expanded it in 2026 into a global record label distributed in partnership with Gaan Baksho Music (GBM), boasting 91+ released tracks and Mixcloud Top-50 genre chart rankings.";
+      copyToClipboard(bio, "Official DJ.ZI press biography copied to clipboard!");
+    }
+
+    function copyToClipboard(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3600);
+    }
+
+    window.addEventListener('load', () => {
+      renderCatalog();
+      initVisualizers();
+    });
+  </script>
+</body>
+</html>
